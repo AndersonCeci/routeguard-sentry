@@ -1,0 +1,38 @@
+# RouteGuard | DEV Sentry Agent Tracing Challenge
+
+RouteGuard is a constrained, CPU-only inventory question-answering agent with one real local open-weight LLM call per request. It operates entirely on fictional SKUs and never reads a user's tickets, files, inventory or account data. An intentionally noisy baseline is compared with a bounded context prompt, a generic lexical intent guard and normalized inventory IDs.
+
+## Reproduce
+Linux x86-64, Python 3.12, curl, Bash, roughly 150 MB of free storage and a CPU. On a clean machine use `bash setup.sh` to download free, pinned llama.cpp and model files and install the free SDK. No API credits or paid accounts are necessary for inference. The model runs only on loopback, without external model-provider traffic.
+
+- `PYTHONPATH=.runtime/deps python test_guard.py` — plumbing and safety unit tests; the test double is explicitly not the model evaluation.
+- `bash run.sh --verbose` — real model evaluation on eight synthetic fixtures in two variants. Generates `results.json` and appends official SDK span envelopes to `envelopes.jsonl`; the initial local transport NEVER transmits them.
+- `SENTRY_DSN=<dedicated-project-DSN> bash run.sh --send-synthetic-to-sentry --verbose --output sentry-results.json` — optional, only after approval for a free Sentry project. Explicitly sends actual synthetic agent/model/tool spans to that project. It never reads an environment's other credentials and does not transmit personal information or raw user prompts. Sentry SDK default and auto integrations, error capture, and session tracking are disabled; span attribute allowlist retains domain and GenAI dimensions only. Sender IP is intrinsic to network transmission and is not stored in application fixtures.
+
+Remote ingestion executed once and returned HTTP 200 for all 16 envelopes, totaling 56 accepted spans; the genuine dashboard screenshots below verify the rendered telemetry. SDK transport audit rejects non-span envelopes and unexpected data. No project DSN is included. Local envelopes are not dashboard screenshots.
+
+## Measured data
+Observed CPU run: baseline 0/8 exact, 1,371 total model tokens, 375.55 ms median latency; fixed 8/8 exact, 571 tokens, 168.03 ms median latency. Token reduction 58.35%; latency reduction about 55%. Fixed model alone chose 5/8 routes correctly; generic high-confidence route guard corrected the remaining three in this synthetic set. This is a tiny illustrative, deliberately controlled experiment, not real-world accuracy or generalized speed claims. Baseline includes an intentionally irrelevant synthetic handbook excerpt, a known SKU normalization defect and no guard. These are explicitly experimental conditions rather than claims of a discovered defect in an external product.
+
+Remote run (sentry-results.json) retained the same correctness and token totals with medians 390.98 ms and 166.60 ms. Live ingestion acknowledgment confirms 16 agent invocation spans, 16 model call spans, 24 tool spans (eight fixed runs additionally call the intent validator). SDK test verifies gen_ai attributes and actual measured runtime outputs. Logs, sessions, files and private prompts are not connected.
+
+## Sources and credits
+- HuggingFaceTB SmolLM2-135M-Instruct model (Apache-2.0), model card https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct ; community GGUF https://huggingface.co/itlwas/SmolLM2-135M-Instruct-Q4_K_M-GGUF
+- llama.cpp free open-source runtime, https://github.com/ggml-org/llama.cpp (release b13700)
+- Official Sentry SDK https://github.com/getsentry/sentry-python (3.1.0) and Agent Tracing docs https://docs.sentry.io/product/agents/
+- Software and technical article developed with OpenAI AI coding assistance, explicitly disclosed. Synthetic fixtures authored for this challenge, no reused private business data. Model & SDK dependencies downloaded separately, not included in this ZIP.
+
+## Limitations
+The guarded workflow covers a deliberately narrow synthetic domain. Real inventory products need authenticated access, a larger evaluation set, domain-specific permissions and proper clarification when ambiguity remains. The synthetic data has no side effects. Unknown SKUs never become invented records, and zero stock remains zero.
+
+## Live Sentry dashboard evidence
+
+![Actual Sentry AI Agents overview](overview-dashboard.jpg)
+
+The dedicated EU project displayed 16 model calls, 1,942 total tokens and 24 tool calls.
+
+![Baseline lookup returns no record](baseline-output.jpg)
+
+![Fixed delivery lookup returns Friday](fixed-output.jpg)
+
+[Silent recorded demo](RouteGuard-demo.mp4) (separate local run).

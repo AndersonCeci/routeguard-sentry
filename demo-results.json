@@ -1,0 +1,342 @@
+{
+  "summary": {
+    "baseline": {
+      "correct": 0,
+      "count": 8,
+      "total_tokens": 1371,
+      "median_latency_ms": 364.03,
+      "model_routes_correct": 4,
+      "guard_overrides": 0
+    },
+    "fixed": {
+      "correct": 8,
+      "count": 8,
+      "total_tokens": 571,
+      "median_latency_ms": 173.01,
+      "model_routes_correct": 5,
+      "guard_overrides": 3
+    }
+  },
+  "records": [
+    {
+      "question": "How many units of A-100 are in stock?",
+      "variant": "baseline",
+      "route": "stock",
+      "initial_route": "stock",
+      "sku": "A-100",
+      "found": false,
+      "value": null,
+      "tokens": 175,
+      "input_tokens": 173,
+      "output_tokens": 2,
+      "latency_ms": 464.07,
+      "expected": {
+        "route": "stock",
+        "sku": "A100",
+        "found": true,
+        "value": 7
+      },
+      "correct": false
+    },
+    {
+      "question": "When will B 200 arrive?",
+      "variant": "baseline",
+      "route": "stock",
+      "initial_route": "stock",
+      "sku": "B 200",
+      "found": false,
+      "value": null,
+      "tokens": 171,
+      "input_tokens": 169,
+      "output_tokens": 2,
+      "latency_ms": 401.82,
+      "expected": {
+        "route": "delivery",
+        "sku": "B200",
+        "found": true,
+        "value": "Friday"
+      },
+      "correct": false
+    },
+    {
+      "question": "Which aisle contains c300?",
+      "variant": "baseline",
+      "route": "location",
+      "initial_route": "location",
+      "sku": "c300",
+      "found": false,
+      "value": null,
+      "tokens": 172,
+      "input_tokens": 168,
+      "output_tokens": 4,
+      "latency_ms": 340.43,
+      "expected": {
+        "route": "location",
+        "sku": "C300",
+        "found": true,
+        "value": "Aisle 8"
+      },
+      "correct": false
+    },
+    {
+      "question": "How many units of B-200?",
+      "variant": "baseline",
+      "route": "stock",
+      "initial_route": "stock",
+      "sku": "B-200",
+      "found": false,
+      "value": null,
+      "tokens": 172,
+      "input_tokens": 170,
+      "output_tokens": 2,
+      "latency_ms": 363.17,
+      "expected": {
+        "route": "stock",
+        "sku": "B200",
+        "found": true,
+        "value": 0
+      },
+      "correct": false
+    },
+    {
+      "question": "Delivery date for A100?",
+      "variant": "baseline",
+      "route": "stock",
+      "initial_route": "stock",
+      "sku": "A100",
+      "found": true,
+      "value": 7,
+      "tokens": 170,
+      "input_tokens": 168,
+      "output_tokens": 2,
+      "latency_ms": 364.89,
+      "expected": {
+        "route": "delivery",
+        "sku": "A100",
+        "found": true,
+        "value": "Tuesday"
+      },
+      "correct": false
+    },
+    {
+      "question": "Where is C-300 stored?",
+      "variant": "baseline",
+      "route": "stock",
+      "initial_route": "stock",
+      "sku": "C-300",
+      "found": false,
+      "value": null,
+      "tokens": 171,
+      "input_tokens": 169,
+      "output_tokens": 2,
+      "latency_ms": 344.75,
+      "expected": {
+        "route": "location",
+        "sku": "C300",
+        "found": true,
+        "value": "Aisle 8"
+      },
+      "correct": false
+    },
+    {
+      "question": "Find stock of Z-999",
+      "variant": "baseline",
+      "route": "stock",
+      "initial_route": "stock",
+      "sku": "Z-999",
+      "found": false,
+      "value": null,
+      "tokens": 170,
+      "input_tokens": 168,
+      "output_tokens": 2,
+      "latency_ms": 352.73,
+      "expected": {
+        "route": "stock",
+        "sku": "Z999",
+        "found": false,
+        "value": null
+      },
+      "correct": false
+    },
+    {
+      "question": "Where is A 100?",
+      "variant": "baseline",
+      "route": "stock",
+      "initial_route": "stock",
+      "sku": "A 100",
+      "found": false,
+      "value": null,
+      "tokens": 170,
+      "input_tokens": 168,
+      "output_tokens": 2,
+      "latency_ms": 368.43,
+      "expected": {
+        "route": "location",
+        "sku": "A100",
+        "found": true,
+        "value": "Aisle 2"
+      },
+      "correct": false
+    },
+    {
+      "question": "How many units of A-100 are in stock?",
+      "variant": "fixed",
+      "route": "stock",
+      "initial_route": "stock",
+      "sku": "A100",
+      "found": true,
+      "value": 7,
+      "tokens": 75,
+      "input_tokens": 73,
+      "output_tokens": 2,
+      "latency_ms": 145.48,
+      "expected": {
+        "route": "stock",
+        "sku": "A100",
+        "found": true,
+        "value": 7
+      },
+      "correct": true
+    },
+    {
+      "question": "When will B 200 arrive?",
+      "variant": "fixed",
+      "route": "delivery",
+      "initial_route": "stock",
+      "sku": "B200",
+      "found": true,
+      "value": "Friday",
+      "tokens": 71,
+      "input_tokens": 69,
+      "output_tokens": 2,
+      "latency_ms": 195.66,
+      "expected": {
+        "route": "delivery",
+        "sku": "B200",
+        "found": true,
+        "value": "Friday"
+      },
+      "correct": true
+    },
+    {
+      "question": "Which aisle contains c300?",
+      "variant": "fixed",
+      "route": "location",
+      "initial_route": "location",
+      "sku": "C300",
+      "found": true,
+      "value": "Aisle 8",
+      "tokens": 72,
+      "input_tokens": 68,
+      "output_tokens": 4,
+      "latency_ms": 188.64,
+      "expected": {
+        "route": "location",
+        "sku": "C300",
+        "found": true,
+        "value": "Aisle 8"
+      },
+      "correct": true
+    },
+    {
+      "question": "How many units of B-200?",
+      "variant": "fixed",
+      "route": "stock",
+      "initial_route": "stock",
+      "sku": "B200",
+      "found": true,
+      "value": 0,
+      "tokens": 72,
+      "input_tokens": 70,
+      "output_tokens": 2,
+      "latency_ms": 146.0,
+      "expected": {
+        "route": "stock",
+        "sku": "B200",
+        "found": true,
+        "value": 0
+      },
+      "correct": true
+    },
+    {
+      "question": "Delivery date for A100?",
+      "variant": "fixed",
+      "route": "delivery",
+      "initial_route": "delivery",
+      "sku": "A100",
+      "found": true,
+      "value": "Tuesday",
+      "tokens": 70,
+      "input_tokens": 68,
+      "output_tokens": 2,
+      "latency_ms": 167.98,
+      "expected": {
+        "route": "delivery",
+        "sku": "A100",
+        "found": true,
+        "value": "Tuesday"
+      },
+      "correct": true
+    },
+    {
+      "question": "Where is C-300 stored?",
+      "variant": "fixed",
+      "route": "location",
+      "initial_route": "stock",
+      "sku": "C300",
+      "found": true,
+      "value": "Aisle 8",
+      "tokens": 71,
+      "input_tokens": 69,
+      "output_tokens": 2,
+      "latency_ms": 212.22,
+      "expected": {
+        "route": "location",
+        "sku": "C300",
+        "found": true,
+        "value": "Aisle 8"
+      },
+      "correct": true
+    },
+    {
+      "question": "Find stock of Z-999",
+      "variant": "fixed",
+      "route": "stock",
+      "initial_route": "stock",
+      "sku": "Z999",
+      "found": false,
+      "value": null,
+      "tokens": 70,
+      "input_tokens": 68,
+      "output_tokens": 2,
+      "latency_ms": 173.75,
+      "expected": {
+        "route": "stock",
+        "sku": "Z999",
+        "found": false,
+        "value": null
+      },
+      "correct": true
+    },
+    {
+      "question": "Where is A 100?",
+      "variant": "fixed",
+      "route": "location",
+      "initial_route": "stock",
+      "sku": "A100",
+      "found": true,
+      "value": "Aisle 2",
+      "tokens": 70,
+      "input_tokens": 68,
+      "output_tokens": 2,
+      "latency_ms": 172.28,
+      "expected": {
+        "route": "location",
+        "sku": "A100",
+        "found": true,
+        "value": "Aisle 2"
+      },
+      "correct": true
+    }
+  ]
+}
