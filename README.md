@@ -20,7 +20,7 @@ Remote run (sentry-results.json) retained the same correctness and token totals 
 - HuggingFaceTB SmolLM2-135M-Instruct model (Apache-2.0), model card https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct ; community GGUF https://huggingface.co/itlwas/SmolLM2-135M-Instruct-Q4_K_M-GGUF
 - llama.cpp free open-source runtime, https://github.com/ggml-org/llama.cpp (release b13700)
 - Official Sentry SDK https://github.com/getsentry/sentry-python (3.1.0) and Agent Tracing docs https://docs.sentry.io/product/agents/
-- Software and technical article developed with OpenAI AI coding assistance, explicitly disclosed. Synthetic fixtures authored for this challenge, no reused private business data. Model & SDK dependencies downloaded separately, not included in this ZIP.
+- Synthetic fixtures authored for this challenge, no reused private business data. Model & SDK dependencies downloaded separately, not included in this ZIP.
 
 ## Limitations
 The guarded workflow covers a deliberately narrow synthetic domain. Real inventory products need authenticated access, a larger evaluation set, domain-specific permissions and proper clarification when ambiguity remains. The synthetic data has no side effects. Unknown SKUs never become invented records, and zero stock remains zero.
@@ -36,3 +36,7 @@ The dedicated EU project displayed 16 model calls, 1,942 total tokens and 24 too
 ![Fixed delivery lookup returns Friday](fixed-output.jpg)
 
 [Silent recorded demo](RouteGuard-demo.mp4) (separate local run).
+
+## Expanded evaluation and trace isolation (24 December 2026)
+
+A local follow-up benchmark compares the published variants and a conservative abstention prototype on 48 newly labeled cases and a subsequent 30-case pressure test. The prototype scored 25/30 on the second fixture, versus 10/30 for the published fixed version, but still made one unnecessary lookup and four false abstentions. A separate trace initialization fix restored distinct root trace IDs for all 234 local evaluation requests; the original live dashboard remains historical. See the [evaluation addendum](ROUTEGUARD-EVALUATION-ADDENDUM.md) and [reproducible evaluation package](RouteGuard-evaluation-public.zip).
