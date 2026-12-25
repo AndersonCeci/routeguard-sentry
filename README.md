@@ -1,5 +1,8 @@
 # RouteGuard | DEV Sentry Agent Tracing Challenge
 
+**[Download the interactive evidence explorer](RouteGuard-evidence-explorer.html)** and open the HTML file locally. Compare six datasets and 3,324 recorded invocations, search cases and inspect real trace IDs. [See preview](RouteGuard-explorer-preview.png) · [source and validation tests](RouteGuard-explorer-source.zip). No network or model is required.
+
+
 ## Latest result: V4 reaches 92.5% on frozen blind200 (25 December 2026)
 
 The sections below describe the original eight-example, one-model-call-per-request experiment and its earlier follow-ups. V4 uses the same tiny model with a scope parser, calibrated cloze scoring and a read-only contract; it can skip the model or make multiple shorter model calls.
