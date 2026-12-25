@@ -1,5 +1,26 @@
 # RouteGuard | DEV Sentry Agent Tracing Challenge
 
+## Latest result: V4 reaches 92.5% on frozen blind200 (25 December 2026)
+
+The sections below describe the original eight-example, one-model-call-per-request experiment and its earlier follow-ups. V4 uses the same tiny model with a scope parser, calibrated cloze scoring and a read-only contract; it can skip the model or make multiple shorter model calls.
+
+| Windows blind200 | V3 | V4 |
+|---|---:|---:|
+| Exact match | 158/200 (79%) | **185/200 (92.5%)** |
+| Unnecessary lookups | 12 | 3 |
+| False abstentions | 30 | 12 |
+| Total tokens (per-case) | 15,910 | 7,707 |
+| Median elapsed | 510.17 ms | 391.39 ms |
+| Model calls | 200 | 264 |
+
+The independent Linux reproduction matched **all 400 V3/V4 outcomes** without changing the frozen source or questions. Its native Sentry transport produced 400 new root traces and 1,665 spans, with 408 HTTP 200 acknowledgments; the rendered 24-hour dashboard showed 1,890 runs and 2,969 tool calls. The initial blind200 results were recorded locally on Windows; the Linux reproduction is not a second unseen dataset. Startup calibration adds six model calls (114 tokens measured on Linux). These narrow fictional-inventory results do not establish production accuracy.
+
+- [Full V4 evaluation, limitations and trace audit](ROUTEGUARD-V4-RESULTS.md)
+- [Frozen Windows V4 evidence and source](RouteGuard-V4-evidence.zip)
+- [Native Sentry cloud reproduction and receipts](RouteGuard-V4-native-cloud-evidence.zip)
+- [180-case live benchmark](RouteGuard-live-180-evidence.zip) and [independent 154-case live benchmark](RouteGuard-independent-154-evidence.zip)
+
+
 RouteGuard is a constrained, CPU-only inventory question-answering agent with one real local open-weight LLM call per request. It operates entirely on fictional SKUs and never reads a user's tickets, files, inventory or account data. An intentionally noisy baseline is compared with a bounded context prompt, a generic lexical intent guard and normalized inventory IDs.
 
 ## Reproduce
