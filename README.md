@@ -1,5 +1,14 @@
 # RouteGuard | DEV Sentry Agent Tracing Challenge
 
+## New independent holdout: V4 reaches 96.5% (26 December 2026)
+
+The same frozen V4 source scored **193/200 (96.5%)** versus V3 **177/200 (88.5%)** on a second, separately authored synthetic benchmark, with no code tuning and zero normalized exact-question overlap with the three prior fixtures. Paired results: 19 gains, three regressions, 174 both correct, four neither correct. Unnecessary lookups fell 7→2; false abstentions 16→5. Per-case tokens fell 15,411→6,764 (+114 V4 startup tokens separately). All 400 roots and 1,658 native SDK spans verified locally; this run was not sent to Sentry cloud. The seven remaining errors and the separate cancellation harness are documented. Synthetic results are not production accuracy.
+
+- [Full fresh holdout report](ROUTEGUARD-FRESH-HOLDOUT.md)
+- [Frozen source, questions, results and trace evidence](RouteGuard-V4-fresh-holdout-evidence.zip)
+- [Fresh holdout case explorer](RouteGuard-fresh-holdout-explorer.html) — download and open offline.
+
+
 **[Download the interactive evidence explorer](RouteGuard-evidence-explorer.html)** and open the HTML file locally. Compare six datasets and 3,324 recorded invocations, search cases and inspect real trace IDs. [See preview](RouteGuard-explorer-preview.png) · [source and validation tests](RouteGuard-explorer-source.zip). No network or model is required.
 
 
